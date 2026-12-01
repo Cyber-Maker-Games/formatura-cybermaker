@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybermaker, formatura 2026</title>
+<meta name="description" content="Formatura Cyber Maker 2026: os jogos criados pelos alunos. SENAI, Polo Inovale e Prefeitura de Joaçaba.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230A1024'/%3E%3Cpath d='M5 4h6v2H7v4h4v2H5z' fill='%2338BDF8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-700.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:800;font-display:block;src:url(fonts/poppins-800.woff2) format('woff2')}
+
+:root{--noite:#0A1024;--linha:#22305A;--ceu:#38BDF8;--violeta:#8B5CF6;--texto:#F1F5FF;--mudo:#94A3C4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:var(--texto);font:400 17px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* capa */
+.capa{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+  background:radial-gradient(55% 45% at 50% 42%,rgba(56,189,248,.13),transparent 70%),radial-gradient(45% 40% at 85% 95%,rgba(139,92,246,.2),transparent 70%),radial-gradient(35% 35% at 8% 10%,rgba(139,92,246,.12),transparent 70%),var(--noite)}
+/* furação de protoboard ao fundo */
+.capa::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(148,163,196,.2) 1px,transparent 1.5px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 65% at 50% 45%,#000,transparent);mask-image:radial-gradient(70% 65% at 50% 45%,#000,transparent)}
+#px{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.capa-conteudo{text-align:center;padding:40px 20px 150px}
+.marca{margin:0;font:800 clamp(40px,14vw,210px)/1.05 Poppins,system-ui,sans-serif;color:var(--texto);cursor:default;user-select:none}
+.marca span{color:var(--ceu)}
+.js .marca,.js .marca span{color:transparent}
+.ano{margin:.5em 0 0;font-weight:600;font-size:clamp(22px,2.6vw,36px);letter-spacing:.01em}
+.sub{margin:.3em auto 1.7em;max-width:34em;color:var(--mudo);font-size:clamp(15px,1.4vw,21px);text-wrap:balance}
+.botao{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 28px;font:600 18px Poppins,system-ui,sans-serif;cursor:pointer;text-decoration:none;
+  background:var(--ceu);color:#04203A;transition:filter .2s,transform .2s}
+.botao:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.botao:focus-visible,.lista button:focus-visible,.foto:focus-visible,.rodape a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.botao svg{width:20px;height:20px}
+.parceiros{position:absolute;left:50%;bottom:30px;translate:-50% 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 40px;
+  max-width:calc(100% - 32px);padding:16px 34px;background:#fff;border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.4)}
+.parceiros img{display:block;height:46px;width:auto}
+.parceiros .senai{height:38px}
+.js .ano,.js .sub,.js .ir,.js .parceiros{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.pronto .ano,.pronto .sub,.pronto .ir,.pronto .parceiros{opacity:1;transform:none}
+.pronto .sub{transition-delay:.12s}.pronto .ir{transition-delay:.24s}.pronto .parceiros{transition-delay:.5s}
+
+/* seleção de jogos */
+.jogos{max-width:1380px;margin:0 auto;padding:clamp(56px,8vw,110px) clamp(20px,5vw,72px) clamp(48px,6vw,80px)}
+.jogos h2{margin:0 0 30px;font:700 clamp(32px,4vw,52px)/1.1 Poppins,system-ui,sans-serif}
+.seletor{--cor:#22E6FF;display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:clamp(24px,3.5vw,56px);align-items:start}
+.seletor>*{min-width:0}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lista button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-radius:12px;position:relative;
+  padding:14px 18px 14px 20px;cursor:pointer;transition:background .2s,border-color .2s}
+.lista button:hover{background:rgba(255,255,255,.05)}
+.lista .n{display:block;font-weight:600;font-size:21px;line-height:1.3}
+.lista .t{display:block;font-size:14px;color:var(--mudo)}
+.lista [aria-selected=true]{background:color-mix(in srgb,var(--cor) 13%,transparent)}
+.lista [aria-selected=true]::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--cor)}
+.lista [aria-selected=true] .n{color:var(--cor)}
+.dica{margin:18px 0 0 20px;color:var(--mudo);font-size:14px}
+kbd{font:600 12px Poppins,system-ui,sans-serif;border:1px solid var(--linha);border-bottom-width:2px;border-radius:6px;padding:1px 7px;color:var(--texto)}
+.foto{display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:2px solid var(--cor);
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.75);transition:border-color .3s}
+.foto img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.info{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 36px;margin-top:24px}
+.info>div{flex:1 1 26em}
+.info h3{margin:0;font:700 clamp(28px,3vw,42px)/1.1 Poppins,system-ui,sans-serif}
+.time{margin:.25em 0 0;color:var(--cor);font-weight:500}
+.desc{margin:.6em 0 0;color:#C9D3EA;max-width:40em}
+.jogar{background:var(--cor);color:#06101F;white-space:nowrap}
+
+.rodape{max-width:1380px;margin:0 auto;padding:26px clamp(20px,5vw,72px) 34px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mudo);font-size:14px}
+.rodape a{color:var(--texto)}
+
+/* abertura antes de cada jogo, no estilo da intro do CyberKombat */
+.abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;background:#000;cursor:pointer;opacity:0;transition:opacity .35s}
+.abertura[hidden]{display:none}
+.abertura.on{opacity:1}
+.ab-quem,.ab-titulo{grid-area:1/1;opacity:0;transform:scale(.94);transition:opacity .45s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.fase1 .ab-quem,.fase2 .ab-titulo{opacity:1;transform:none}
+.ab-nome{display:block;padding:0 .15em;font:800 italic clamp(38px,6.5vw,96px)/1.08 Poppins,system-ui,sans-serif;text-transform:uppercase;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 12%,var(--cor) 58%,#fff 96%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px color-mix(in srgb,var(--cor) 45%,transparent))}
+.ab-titulo .ab-nome{font-size:clamp(44px,8.5vw,132px);max-width:14ch}
+.ab-e{display:block;margin:.15em 0;color:#9aa0d0;font-size:clamp(18px,2vw,26px)}
+.ab-apres{display:block;margin-top:.8em;color:#FFD84A;font-weight:600;font-size:clamp(18px,2vw,26px)}
+.ab-pular{position:absolute;left:0;right:0;bottom:22px;margin:0;color:#5B6488;font-size:14px}
+
+@media (max-width:820px){
+  .seletor{grid-template-columns:1fr}
+  .lista{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
+  .lista li{flex:none}
+  .lista button{padding:10px 14px;white-space:nowrap}
+  .lista [aria-selected=true]::before{left:14px;right:14px;top:auto;bottom:0;width:auto;height:3px}
+  .lista .n{font-size:17px}
+  .lista .t,.dica{display:none}
+  .parceiros{gap:12px 22px;padding:12px 20px;bottom:20px}
+  .parceiros img{height:30px}.parceiros .senai{height:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="capa" id="capa">
+  <canvas id="px" aria-hidden="true"></canvas>
+  <div class="capa-conteudo">
+    <h1 class="marca"><span>Cyber</span>maker</h1>
+    <p class="ano">Formatura 2026</p>
+    <p class="sub">Quatro jogos criados pelos alunos. Escolha um e jogue com a gente.</p>
+    <div class="ir"><a class="botao" href="#jogos" id="ver">Ver os jogos
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a></div>
+  </div>
+  <div class="parceiros">
+    <img class="senai" src="logos/senai.png" alt="SENAI">
+    <img src="logos/polo-inovale.png" alt="Polo Inovale, Centro de Inovação Vale do Rio do Peixe">
+    <img src="logos/prefeitura-joacaba.png" alt="Prefeitura de Joaçaba">
+  </div>
+</header>
+
+<main class="jogos" id="jogos">
+  <h2>Escolha um jogo</h2>
+  <div class="seletor" id="seletor">
+    <div>
+      <ul class="lista" role="tablist" aria-label="Jogos" id="lista"></ul>
+      <p class="dica">Use <kbd>↑</kbd> <kbd>↓</kbd> para escolher e <kbd>Enter</kbd> para jogar.</p>
+    </div>
+    <div role="tabpanel" id="tela">
+      <a class="foto" id="foto"><img id="img" src="img/cyberkombat.webp" alt="Tela do jogo CyberKombat" width="960" height="540"></a>
+      <div class="info">
+        <div>
+          <h3 id="nome"></h3>
+          <p class="time" id="time"></p>
+          <p class="desc" id="desc"></p>
+        </div>
+        <a class="botao jogar" id="jogar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          <span id="jogar-txt"></span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape">
+  <span>Formatura Cyber Maker 2026, Joaçaba (SC)</span>
+  <a href="#capa">Voltar à capa</a>
+</footer>
+
+<div class="abertura" id="abertura" hidden aria-live="polite">
+  <div class="ab-quem" id="ab-quem"></div>
+  <div class="ab-titulo" id="ab-titulo"></div>
+  <p class="ab-pular">Clique ou aperte qualquer tecla para pular</p>
+</div>
+
+<script>
+// Jogos da mostra. url relativa: tudo é servido pelo mesmo site.
+const JOGOS=[
+  // abertura:false porque o próprio CyberKombat já começa com "Vitor Dalvez e Mateus Reina apresentam"
+  {nome:'CyberKombat',time:'Vitor Dalvez e Mateus Reina',cor:'#22E6FF',url:'jogos/cyberkombat/',img:'img/cyberkombat.webp',abertura:false,
+   desc:'Luta arcade em Joaçaba 2099. Escolha seu lutador e jogue sozinho ou contra um amigo.'},
+  {nome:'Vila Vagalume',time:'Laura e Emilly',cor:'#F7D154',url:'jogos/vila-vagalume/',img:'img/vila-vagalume.webp',
+   desc:'Jogo de investigação com 12 mistérios. Encontre pistas, interrogue suspeitos e descubra o culpado.'},
+  {nome:'Drift World 1',time:'Dhominik e Guilherme',cor:'#FF2E88',url:'jogos/drift-world/',img:'img/drift-world.webp',
+   desc:'Drift sem fim nas curvas da serra. Escolha um carro lendário e jogue sozinho ou em tela dividida.'},
+  {nome:'Glow e Cuidados Femininos',time:'Larissa, Nicoly e Loisy',cor:'#D8A4FF',url:'jogos/glow/',img:'img/glow.webp',
+   desc:'Um jogo sobre autocuidado: 20 perguntas sobre pele, cabelo, unhas e bem-estar, com música suave.'}
+];
+
+const $=id=>document.getElementById(id);
+const lista=$('lista'),seletor=$('seletor'),img=$('img');
+let atual=0;
+JOGOS.forEach((j,i)=>{
+  new Image().src=j.img;
+  const li=document.createElement('li'),b=document.createElement('button');
+  b.type='button';b.role='tab';b.id='tab'+i;b.setAttribute('aria-controls','tela');
+  b.innerHTML='<span class="n"></span><span class="t"></span>';
+  b.querySelector('.n').textContent=j.nome;b.querySelector('.t').textContent=j.time;
+  b.onclick=()=>escolhe(i);
+  li.append(b);lista.append(li);
+});
+function escolhe(i,foco){
+  atual=(i+JOGOS.length)%JOGOS.length;const j=JOGOS[atual];
+  lista.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-selected',k===atual);b.tabIndex=k===atual?0:-1});
+  const b=$('tab'+atual);if(foco)b.focus();
+  $('tela').setAttribute('aria-labelledby',b.id);
+  seletor.style.setProperty('--cor',j.cor);
+  img.style.opacity=0;
+  setTimeout(()=>{img.src=j.img;img.alt='Tela do jogo '+j.nome;img.style.opacity=1},120);
+  $('nome').textContent=j.nome;$('time').textContent='Por '+j.time;$('desc').textContent=j.desc;
+  $('jogar-txt').textContent='Jogar '+j.nome;$('foto').href=$('jogar').href=j.url;
+}
+escolhe(0);
+// Abertura e depois o jogo na mesma aba (o Voltar do navegador traz de volta).
+// Não abre aba nova: o navegador bloqueia janela aberta depois de uma animação.
+const ab=$('abertura');let abT=[],vai=null;
+function el(tag,cls,txt){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function abre(){
+  const j=JOGOS[atual],go=()=>location.assign(j.url);
+  if(j.abertura===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return go();
+  const nomes=j.time.split(/, | e /),quem=$('ab-quem');
+  quem.replaceChildren();
+  nomes.forEach((n,i)=>{if(i&&i===nomes.length-1)quem.append(el('span','ab-e','e'));quem.append(el('span','ab-nome',n))});
+  quem.append(el('span','ab-apres',nomes.length>1?'apresentam':'apresenta'));
+  $('ab-titulo').replaceChildren(el('span','ab-nome',j.nome));
+  ab.style.setProperty('--cor',j.cor);ab.className='abertura';ab.hidden=false;
+  vai=()=>{abT.forEach(clearTimeout);vai=null;go()};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ab.classList.add('on','fase1')));
+  abT=[setTimeout(()=>ab.classList.replace('fase1','fase2'),2000),setTimeout(()=>vai&&vai(),3500)];
+}
+ab.onclick=()=>vai&&vai();
+// ao voltar do jogo pelo botão Voltar, a página pode vir do cache com a abertura ainda na tela
+addEventListener('pageshow',()=>{abT.forEach(clearTimeout);vai=null;ab.hidden=true;ab.className='abertura'});
+[$('foto'),$('jogar')].forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();abre()});
+lista.addEventListener('keydown',e=>{
+  if(!ab.hidden)return;
+  const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+  if(d){e.preventDefault();escolhe(atual+d,true)}
+  else if(e.key==='Home'){e.preventDefault();escolhe(0,true)}
+  else if(e.key==='End'){e.preventDefault();escolhe(JOGOS.length-1,true)}
+  else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();abre()}
+});
+// No telão: na capa, ↓/Enter/Espaço vai para os jogos e já deixa a lista com foco.
+function irParaJogos(){$('jogos').scrollIntoView();$('tab'+atual).focus({preventScroll:true})}
+$('ver').onclick=e=>{e.preventDefault();irParaJogos()};
+addEventListener('keydown',e=>{
+  if(!ab.hidden){e.preventDefault();vai&&vai();return}
+  if(document.activeElement!==document.body)return;
+  if(scrollY<innerHeight/2&&['ArrowDown','Enter',' ','PageDown'].includes(e.key)){e.preventDefault();irParaJogos()}
+  else if(['ArrowDown','ArrowUp'].includes(e.key)&&$('jogos').getBoundingClientRect().top<innerHeight/2){e.preventDefault();$('tab'+atual).focus();escolhe(atual+(e.key==='ArrowDown'?1:-1),true)}
+});
+
+/* Capa: o letreiro "Cybermaker" se monta pixel a pixel, como blocos encaixando.
+   Clique no letreiro para desmontar e montar de novo; o mouse empurra os pixels. */
+(()=>{
+  const cv=$('px'),ctx=cv.getContext('2d'),h1=document.querySelector('.marca'),capa=$('capa');
+  const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COR=['#38BDF8','#F1F5FF'],BRILHO='#C9F1FF';
+  let P=[],W=0,H=0,sz=5,t0=0,mx=-1e4,my=-1e4,rodando=false;
+
+  function alvos(){
+    const r=h1.getBoundingClientRect(),c=cv.getBoundingClientRect(),cs=getComputedStyle(h1),fs=parseFloat(cs.fontSize);
+    const o=document.createElement('canvas');o.width=W;o.height=H;
+    const g=o.getContext('2d',{willReadFrequently:true});
+    g.font=`800 ${fs}px ${cs.fontFamily}`;
+    const m=g.measureText('Cybermaker'),wa=g.measureText('Cyber').width;
+    const x0=r.left-c.left+(r.width-m.width)/2,base=r.top-c.top+(r.height+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+    g.fillStyle='#fff';g.fillText('Cybermaker',x0,base);
+    sz=Math.max(3,Math.round(fs/34));
+    const d=g.getImageData(0,0,W,H).data,out=[],h=sz>>1;
+    for(let y=0;y+h<H;y+=sz)for(let x=0;x+h<W;x+=sz)
+      if(d[((y+h)*W+x+h)*4+3]>130)out.push([x,y,x+h<x0+wa?0:1]);
+    return out;
+  }
+  function monta(animar){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    P=alvos().map(([x,y,c])=>animar
+      ?{tx:x,ty:y,c,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,d:x/W*1000+Math.random()*450}
+      :{tx:x,ty:y,c,x,y,vx:0,vy:0,d:0});
+    t0=performance.now();
+  }
+  function desenha(now){
+    const t=now-t0;ctx.clearRect(0,0,W,H);
+    // um feixe de luz atravessa o letreiro a cada 7 s
+    const fx=calmo?-1e4:((now-t0)%7000)/1400*(W+400)-200;
+    const grupos=[[],[],[],[]];let mexendo=false;
+    for(const p of P){
+      if(t<p.d){grupos[3].push(p);continue}
+      let ax=(p.tx-p.x)*.07,ay=(p.ty-p.y)*.07;
+      const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+      if(d2<12100){const d=Math.sqrt(d2)||1,f=(1-d/110)*6/d;ax+=dx*f;ay+=dy*f}
+      p.vx=(p.vx+ax)*.8;p.vy=(p.vy+ay)*.8;p.x+=p.vx;p.y+=p.vy;
+      if(Math.abs(p.vx)+Math.abs(p.vy)>.05)mexendo=true;
+      grupos[Math.abs(p.x-fx)<22?2:p.c].push(p);
+    }
+    const s=sz-1;
+    [COR[0],COR[1],BRILHO,null].forEach((cor,i)=>{
+      ctx.globalAlpha=i===3?.28:1;
+      grupos[i].forEach(p=>{ctx.fillStyle=cor||COR[p.c];ctx.fillRect(p.x,p.y,i===3?s*.6:s,i===3?s*.6:s)});
+    });
+    ctx.globalAlpha=1;
+    if(t>1500&&!document.body.classList.contains('pronto'))document.body.classList.add('pronto');
+    // com movimento reduzido, só redesenha quando algo mexe
+    if(!calmo||mexendo){rodando=true;requestAnimationFrame(desenha)}else rodando=false;
+  }
+  const liga=()=>{if(!rodando){rodando=true;requestAnimationFrame(desenha)}};
+  capa.addEventListener('pointermove',e=>{const c=cv.getBoundingClientRect();mx=e.clientX-c.left;my=e.clientY-c.top;liga()});
+  capa.addEventListener('pointerleave',()=>{mx=my=-1e4});
+  h1.addEventListener('click',()=>{P.forEach(p=>{p.vx+=(Math.random()-.5)*90;p.vy+=(Math.random()-.5)*90});liga()});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{monta(false);liga()},150)});
+  // espera a fonte do letreiro (no máximo 2,5 s) antes de amostrar os pixels
+  Promise.race([document.fonts.load('800 100px Poppins'),new Promise(r=>setTimeout(r,2500))]).then(()=>{
+    monta(!calmo);
+    if(calmo)document.body.classList.add('pronto');
+    liga();
+  });
+})();
+</script>
+</body>
+</html>
